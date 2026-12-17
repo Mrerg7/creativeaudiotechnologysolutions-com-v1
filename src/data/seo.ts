@@ -8,8 +8,8 @@ export function breadcrumbLd(items: { name: string; url: string }[]) {
       '@type': 'ListItem',
       position: index + 1,
       name: item.name,
-      item: item.url,
-    })),
+      item: item.url
+    }))
   };
 }
 
@@ -21,9 +21,9 @@ export function faqLd(items: FaqItem[]) {
       name: item.question,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: item.answer,
-      },
-    })),
+        text: item.answer
+      }
+    }))
   };
 }
 
@@ -44,31 +44,18 @@ export function articleLd(opts: {
     mainEntityOfPage: opts.url,
     image: site.ogImage,
     author: { '@id': `${site.url}/#organization` },
-    publisher: { '@id': `${site.url}/#organization` },
+    publisher: { '@id': `${site.url}/#organization` }
   };
 }
 
 export function productLd() {
   return {
-    '@type': 'Product',
+    "@type": "Thing",
     '@id': `${site.url}/#domain-product`,
     name: site.domain,
     description: `Premium .com domain name ${site.domain} available for acquisition.`,
     url: `${site.url}/acquire/`,
     image: site.ogImage,
-    brand: {
-      '@type': 'Brand',
-      name: site.name,
-    },
-    category: 'Domain Name',
-    offers: {
-      '@type': 'Offer',
-      url: `${site.url}/acquire/`,
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
-      seller: { '@id': `${site.url}/#seller` },
-      description:
-        'Make a confidential offer by email. No public asking price is posted.',
-    },
+    category: 'Domain Name'
   };
 }
